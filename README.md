@@ -45,13 +45,18 @@ Look for `X-Cache: MISS`. Now ask `"I forgot my password, what should I do?"` ->
 
 Stats: `curl http://localhost:8080/stats`
 
-## Tests and benchmark
+
+## Tests and Benchmark
+
+Run these commands from the project root:
 
 ```bash
-cd gateway && mvn test                      # JUnit tests
-pip install -r benchmark/requirements.txt
-python benchmark/run_benchmark.py           # needs the stack running
+mvn -f gateway/pom.xml test
+python -m pip install -r benchmark/requirements.txt
+python benchmark/run_benchmark.py
 ```
+
+Make sure the Docker services are running before executing the benchmark.
 
 
 ## Benchmark Results
@@ -73,7 +78,7 @@ python benchmark/run_benchmark.py           # needs the stack running
 | Env var | Default | Meaning |
 |---|---|---|
 | `CACHE_TTL_SECONDS` | 3600 | How long a saved answer lives |
-| `CACHE_MAX_DISTANCE` | 0.20 | Max cosine distance for a hit (lower = stricter) |
+| `CACHE_MAX_DISTANCE` | 0.25 | Max cosine distance for a hit (lower = stricter) |
 | `LLM_MODE` | mock | `mock` or `openai` |
 
 ## Limitations / next steps
