@@ -53,13 +53,20 @@ pip install -r benchmark/requirements.txt
 python benchmark/run_benchmark.py           # needs the stack running
 ```
 
-### Benchmark results
+
+## Benchmark Results
 
 | Metric | Result |
-|---|---|
-| Paraphrase hit rate | _fill in from your run_ |
-| False hits (unrelated prompts) | _fill in_ |
-| Cross-user leaks | _fill in (must be 0)_ |
+|---|---:|
+| Paraphrase hit rate | **85% (17/20)** |
+| False hits (unrelated prompts) | **0/5** |
+| Cross-user leaks | **0/10** |
+| Average MISS latency | 1.59s |
+| Average HIT latency | 0.34s |
+| Overall cache hit rate | **37.8% (17/45)** |
+| LLM calls avoided | 17 |
+
+
 
 ## Configuration
 
