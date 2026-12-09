@@ -1,0 +1,31 @@
+services:
+  redis:
+    image: redis/redis-stack-server:latest
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  embedding:
+    build: ./embedding-service
+    ports:
+      - "8000:8000"
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"
+    environment:
+      REDIS_HOST: redis
+      EMBEDDING_URL: http://embedding:8000
+      LLM_MODE: ${LLM_MODE:-mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CACHE_MAX_DISTANCE: "0.25"
+    depends_on:
+      redis:
+        condition: service_healthy
+      embedding:
+        condition: service_started

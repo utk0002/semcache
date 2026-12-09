@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+semcache:
+  embedding-url: ${EMBEDDING_URL:http://localhost:8000}
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+  ttl-seconds: ${CACHE_TTL_SECONDS:3600}        # saved answers expire after 1 hour
+  max-distance: ${CACHE_MAX_DISTANCE:0.25}      # smaller = stricter matching
+  llm:
+    mode: ${LLM_MODE:mock}                      # mock | openai
+    openai-api-key: ${OPENAI_API_KEY:}
+    openai-base-url: ${OPENAI_BASE_URL:https://api.openai.com}
